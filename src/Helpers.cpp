@@ -37,10 +37,10 @@ uint64_t nanos()  // Code by luni @ https://forum.pjrc.com/threads/60493-A-Highe
 
 void printWelcome()
 {
-  Serial.print("\n\n\n");
-  Serial.println("********************************************");
-  Serial.println("* Teensy running OpenGalvo OPAL Firmware   *");
-  Serial.println("*  -This is BETA Software                  *");
-  Serial.println("*  -Do not leave any hardware unattended!  *");
-  Serial.println("********************************************");
+  Serial1.print("\n\n\n");
+  Serial1.println("********************************************");
+  Serial1.println("* Teensy running OpenGalvo OPAL Firmware   *");
+  Serial1.println("*  -This is BETA Software                  *");
+  Serial1.println("*  -Do not leave any hardware unattended!  *");
+  Serial1.println("********************************************");
 }

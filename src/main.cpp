@@ -22,6 +22,10 @@
 #include "main.h"
 
 
+// UART configuration
+#define UART_BAUD_RATE    115200
+#define UART_TIMEOUT      1000   // ms
+
 static CircularBuffer<GCode, BUFFERSIZE> commandBuffer;
 static CircularBuffer<String, BUFFERSIZE> FWDBuffer;
 
@@ -35,6 +39,18 @@ SerialCMDReader *serialReciever;
 //Synrad48Ctrl syn;
 #endif
 LaserController *laser;
+
+void setupUART() {
+  // Initialize hardware serial on pins 0 (RX) and 1 (TX)
+  Serial1.begin(UART_BAUD_RATE);
+  Serial1.setTimeout(UART_TIMEOUT);
+  
+  // Also keep USB serial for debugging (optional)
+  Serial.begin(115200);
+  Serial.println("OPAL UART firmware starting...");
+}
+
+
 void setup() {
   serialReciever = new SerialCMDReader(&commandBuffer);
   serialReciever->begin();
@@ -45,6 +61,9 @@ void setup() {
 
   pinMode(GALVO_SSR_OUT_PIN, OUTPUT);
   digitalWrite(GALVO_SSR_OUT_PIN,0);
+
+   // Setup UART communication
+  setupUART();
 
   #ifdef LASER_IS_SYNRAD
   laser = new Synrad48Ctrl();
@@ -59,23 +78,23 @@ void setup() {
   motion = new MotionMGR(&commandBuffer);
   motion->begin(galvo, laser);
   printWelcome();
-  Serial5.begin(115200);
 
-  Serial5.print("G28\n");
+
+  Serial1.print("G28\n");
 }
 char* nextFWDMSG[150];
 void loop() {  
-  if(Serial5.available())
+  if(Serial1.available())
   {
-    ReadSerial5();
+    ReadSerial1();
   }
   else
   {
     if(!FWDBuffer.isEmpty())
     {
       String data = FWDBuffer.pop();
-      Serial5.print(data);
-      Serial5.print("\n");
+      Serial1.print(data);
+      Serial1.print("\n");
     }
   }
   serialReciever->handleSerial();
@@ -114,20 +133,20 @@ void setNextFWDMSG(char MSG[150])
   FWDBuffer.unshift(str);
 }
 
-bool ReadSerial5()
+bool ReadSerial1()
 {
   bool retval = false;
-  if (Serial5.available()) {
+  if (Serial1.available()) {
     retval = true;
     static char worda[COMMAND_SIZE], *pSdata=worda;
     byte ch;
 
-    ch = Serial5.read();
+    ch = Serial1.read();
     //mcnt++;
     // -1 for null terminator space
     if ((pSdata - worda)>=COMMAND_SIZE-1) {
         pSdata--;
-        Serial.print("Serial5: BUFFER OVERRUN\n");
+        Serial1.print("Serial1: BUFFER OVERRUN\n");
     }
 
     *pSdata++ = (char)ch;
@@ -135,7 +154,7 @@ bool ReadSerial5()
     {
       
       pSdata = worda;
-      Serial.print("\nECHO Serial5: ");Serial.println(worda);
+      Serial1.print("\nECHO Serial1: ");Serial1.println(worda);
       xinit_process_string(worda);
     }
   }
@@ -143,7 +162,7 @@ bool ReadSerial5()
 }
 
 /*
-Used by Serial5 to clear input string array.
+Used by Serial1 to clear input string array.
 */
 void xinit_process_string(char instruction[])  {
   //init our command

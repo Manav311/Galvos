@@ -58,7 +58,7 @@
 void process();
 void setLaserPower(double PWM); 
 void setGalvoPosition(double x, double y);
-bool ReadSerial5();
+bool ReadSerial1();
 void xinit_process_string(char instruction[]);
 void setNextFWDMSG(char MSG[150]);
 void printWelcome();

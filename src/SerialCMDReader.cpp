@@ -39,17 +39,17 @@ void SerialCMDReader::stop(){}
 void SerialCMDReader::handleSerial()
 {
   if(!SerialCMDReader::bufRef->isFull())
-    if (Serial.available()) {
+    if (Serial1.available()) {
 
       static char worda[COMMAND_SIZE], *pSdata=worda;
       byte ch;
 
-      ch = Serial.read();
+      ch = Serial1.read();
       cnt++;
       // -1 for null terminator space
       if ((pSdata - worda)>=COMMAND_SIZE-1) {
          pSdata--;
-         Serial.print("BUFFER OVERRUN\n");
+         Serial1.print("BUFFER OVERRUN\n");
       }
 
       *pSdata++ = (char)ch;
@@ -62,7 +62,7 @@ void SerialCMDReader::handleSerial()
         /* the character / means delete block... used for comments and stuff.*/
         if (worda[0] == '/' || worda[0] == '(' || worda[0] == ';')
         {
-          Serial.println("ok");
+          Serial1.println("ok");
           return;
         }
         else
@@ -99,7 +99,7 @@ GCode* SerialCMDReader::process_string(char instruction[])
       
     newCode->s = getVal('S', instruction, cnt);
     
-    Serial.println("ok");  
+    Serial1.println("ok");  
     return newCode;
   } // END of Mcode
   if(has_command('G', instruction, cnt))        {
@@ -121,8 +121,8 @@ GCode* SerialCMDReader::process_string(char instruction[])
     newCode->s = getVal('S', instruction, cnt);
     newCode->t = getVal('T', instruction, cnt);
 
-    Serial.println("ok"); 
-    Serial.println(tempmonGetTemp());   
+    Serial1.println("ok"); 
+    Serial1.println(tempmonGetTemp());   
     return newCode;
   } //END of Gcode
   else 
@@ -142,7 +142,7 @@ GCode* SerialCMDReader::process_string(char instruction[])
     newCode->s = getVal('S', instruction, cnt);
     newCode->t = getVal('T', instruction, cnt);
     
-    Serial.println("ok"); 
+    Serial1.println("ok"); 
     return newCode;
   }
 }
