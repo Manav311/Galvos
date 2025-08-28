@@ -46,8 +46,8 @@ void MotionMGR::tic()
 void MotionMGR::processMcode(GCode* code)
 {
   #ifdef DEBUG_GCODES
-    Serial1.print("Processing Mcode from Queue: \n");
-    Serial1.print("code"); Serial1.println(code->code);
+    Serial2.print("Processing Mcode from Queue: \n");
+    Serial2.print("code"); Serial2.println(code->code);
   #endif
   if(code->codeprefix == 'M') {
     //Handle MCodes
@@ -81,7 +81,7 @@ void MotionMGR::processMcode(GCode* code)
 
     case 80:
     //M80
-    Serial1.print("Set 1 high");
+    Serial2.print("Set 1 high");
       digitalWrite(LASER_SSR_OUT_PIN,1);
       if(_laser->isHalted())
       {
@@ -91,7 +91,7 @@ void MotionMGR::processMcode(GCode* code)
       return;
     case 81:
     //M81
-    Serial1.print("Set 1 low");
+    Serial2.print("Set 1 low");
       digitalWrite(LASER_SSR_OUT_PIN,0);
       if(!_laser->isHalted())
       {
@@ -148,21 +148,21 @@ bool MotionMGR::processGcodes()
 void MotionMGR::processGcode(GCode* code)
 {
 
-  Serial1.print("\n CURRENT_ABSOLUTE: ");Serial1.print(CURRENT_ABSOLUTE);
-  Serial1.print("\n CURRENT_S: ");Serial1.print(CURRENT_S);
-  Serial1.print("\n CURRENT_F: ");Serial1.print(CURRENT_F);
-  Serial1.print("\n CURRENT_J: ");Serial1.print(CURRENT_J);
-  Serial1.print("\n CURRENT_I: ");Serial1.print(CURRENT_I);
-  Serial1.print("\n CURRENT_TO_X: ");Serial1.print(CURRENT_TO_X);
-  Serial1.print("\n CURRENT_TO_Y: ");Serial1.print(CURRENT_TO_Y);
-  Serial1.print("\n CURRENT_TO_Z: ");Serial1.print(CURRENT_TO_Z);
-  Serial1.print("\n CURRENT_CMD_X: ");Serial1.print(CURRENT_CMD_X);
-  Serial1.print("\n CURRENT_CMD_Y: ");Serial1.print(CURRENT_CMD_Y);
-  Serial1.print("\n CURRENT_CMD_Z: ");Serial1.print(CURRENT_CMD_Z);
-  Serial1.print("\n CURRENT_FROM_X: ");Serial1.print(CURRENT_FROM_X);
-  Serial1.print("\n CURRENT_FROM_Y: ");Serial1.print(CURRENT_FROM_Y);
-  Serial1.print("\n CURRENT_FROM_Z: ");Serial1.print(CURRENT_FROM_Z);
-  Serial1.print("\n CURRENT_CODE: ");Serial1.print(CURRENT_CODE);
+  Serial2.print("\n CURRENT_ABSOLUTE: ");Serial2.print(CURRENT_ABSOLUTE);
+  Serial2.print("\n CURRENT_S: ");Serial2.print(CURRENT_S);
+  Serial2.print("\n CURRENT_F: ");Serial2.print(CURRENT_F);
+  Serial2.print("\n CURRENT_J: ");Serial2.print(CURRENT_J);
+  Serial2.print("\n CURRENT_I: ");Serial2.print(CURRENT_I);
+  Serial2.print("\n CURRENT_TO_X: ");Serial2.print(CURRENT_TO_X);
+  Serial2.print("\n CURRENT_TO_Y: ");Serial2.print(CURRENT_TO_Y);
+  Serial2.print("\n CURRENT_TO_Z: ");Serial2.print(CURRENT_TO_Z);
+  Serial2.print("\n CURRENT_CMD_X: ");Serial2.print(CURRENT_CMD_X);
+  Serial2.print("\n CURRENT_CMD_Y: ");Serial2.print(CURRENT_CMD_Y);
+  Serial2.print("\n CURRENT_CMD_Z: ");Serial2.print(CURRENT_CMD_Z);
+  Serial2.print("\n CURRENT_FROM_X: ");Serial2.print(CURRENT_FROM_X);
+  Serial2.print("\n CURRENT_FROM_Y: ");Serial2.print(CURRENT_FROM_Y);
+  Serial2.print("\n CURRENT_FROM_Z: ");Serial2.print(CURRENT_FROM_Z);
+  Serial2.print("\n CURRENT_CODE: ");Serial2.print(CURRENT_CODE);
 
   double new_S = 0;
   setVal(&new_S, code->s);

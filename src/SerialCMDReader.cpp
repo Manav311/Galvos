@@ -38,18 +38,22 @@ void SerialCMDReader::stop(){}
 
 void SerialCMDReader::handleSerial()
 {
+
+  
   if(!SerialCMDReader::bufRef->isFull())
-    if (Serial1.available()) {
+    if (Serial2.available()) {
+
+      Serial2.println("handleSerial");
 
       static char worda[COMMAND_SIZE], *pSdata=worda;
       byte ch;
 
-      ch = Serial1.read();
+      ch = Serial2.read();
       cnt++;
       // -1 for null terminator space
       if ((pSdata - worda)>=COMMAND_SIZE-1) {
          pSdata--;
-         Serial1.print("BUFFER OVERRUN\n");
+         Serial2.print("BUFFER OVERRUN\n");
       }
 
       *pSdata++ = (char)ch;
@@ -62,7 +66,7 @@ void SerialCMDReader::handleSerial()
         /* the character / means delete block... used for comments and stuff.*/
         if (worda[0] == '/' || worda[0] == '(' || worda[0] == ';')
         {
-          Serial1.println("ok");
+          Serial2.println("ok");
           return;
         }
         else
@@ -70,6 +74,7 @@ void SerialCMDReader::handleSerial()
           GCode* tmp = SerialCMDReader::process_string(worda);
           SerialCMDReader::bufRef->unshift(*tmp);
           delete tmp;
+          Serial2.println("not ok");
         }
         init_process_string(worda);
       }
@@ -99,7 +104,7 @@ GCode* SerialCMDReader::process_string(char instruction[])
       
     newCode->s = getVal('S', instruction, cnt);
     
-    Serial1.println("ok");  
+    Serial2.println("ok");  
     return newCode;
   } // END of Mcode
   if(has_command('G', instruction, cnt))        {
@@ -121,8 +126,8 @@ GCode* SerialCMDReader::process_string(char instruction[])
     newCode->s = getVal('S', instruction, cnt);
     newCode->t = getVal('T', instruction, cnt);
 
-    Serial1.println("ok"); 
-    Serial1.println(tempmonGetTemp());   
+    Serial2.println("ok"); 
+    Serial2.println(tempmonGetTemp());   
     return newCode;
   } //END of Gcode
   else 
@@ -142,7 +147,7 @@ GCode* SerialCMDReader::process_string(char instruction[])
     newCode->s = getVal('S', instruction, cnt);
     newCode->t = getVal('T', instruction, cnt);
     
-    Serial1.println("ok"); 
+    Serial2.println("ok"); 
     return newCode;
   }
 }

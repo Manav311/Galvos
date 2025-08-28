@@ -42,8 +42,8 @@ LaserController *laser;
 
 void setupUART() {
   // Initialize hardware serial on pins 0 (RX) and 1 (TX)
-  Serial1.begin(UART_BAUD_RATE);
-  Serial1.setTimeout(UART_TIMEOUT);
+  Serial2.begin(UART_BAUD_RATE);
+  Serial2.setTimeout(UART_TIMEOUT);
   
   // Also keep USB serial for debugging (optional)
   Serial.begin(115200);
@@ -52,6 +52,18 @@ void setupUART() {
 
 
 void setup() {
+
+    Serial.begin(115200);   // USB Serial for debugging
+  Serial2.begin(115200);  // Hardware serial (pins 0,1) for FTDI
+  
+  // Wait for serial ports to initialize
+  delay(1000);
+  
+  Serial.println("=== Teensy Serial2 Test Started ===");
+  Serial.println("Teensy will send data every 2 seconds on Serial2");
+  Serial.println("Connect FTDI and open terminal to see output");
+  Serial2.println("=== Teensy Serial2 Output - Test Started ===");
+
   serialReciever = new SerialCMDReader(&commandBuffer);
   serialReciever->begin();
 
@@ -62,8 +74,7 @@ void setup() {
   pinMode(GALVO_SSR_OUT_PIN, OUTPUT);
   digitalWrite(GALVO_SSR_OUT_PIN,0);
 
-   // Setup UART communication
-  setupUART();
+
 
   #ifdef LASER_IS_SYNRAD
   laser = new Synrad48Ctrl();
@@ -80,23 +91,22 @@ void setup() {
   printWelcome();
 
 
-  Serial1.print("G28\n");
+  Serial2.print("G28\n");
 }
 char* nextFWDMSG[150];
 void loop() {  
-  if(Serial1.available())
-  {
-    ReadSerial1();
-  }
-  else
-  {
+  // if(Serial2.available())
+  // {
+  //   ReadSerial2();
+  // }
+  
     if(!FWDBuffer.isEmpty())
     {
       String data = FWDBuffer.pop();
-      Serial1.print(data);
-      Serial1.print("\n");
+      Serial2.print(data);
+      Serial2.print("\n");
     }
-  }
+  
   serialReciever->handleSerial();
   motion->tic();
 
@@ -133,20 +143,20 @@ void setNextFWDMSG(char MSG[150])
   FWDBuffer.unshift(str);
 }
 
-bool ReadSerial1()
+bool ReadSerial2()
 {
   bool retval = false;
-  if (Serial1.available()) {
+  if (Serial2.available()) {
     retval = true;
     static char worda[COMMAND_SIZE], *pSdata=worda;
     byte ch;
 
-    ch = Serial1.read();
+    ch = Serial2.read();
     //mcnt++;
     // -1 for null terminator space
     if ((pSdata - worda)>=COMMAND_SIZE-1) {
         pSdata--;
-        Serial1.print("Serial1: BUFFER OVERRUN\n");
+        Serial2.print("Serial2: BUFFER OVERRUN\n");
     }
 
     *pSdata++ = (char)ch;
@@ -154,7 +164,7 @@ bool ReadSerial1()
     {
       
       pSdata = worda;
-      Serial1.print("\nECHO Serial1: ");Serial1.println(worda);
+      Serial2.print("\nECHO Serial2: ");Serial2.println(worda);
       xinit_process_string(worda);
     }
   }
@@ -162,7 +172,7 @@ bool ReadSerial1()
 }
 
 /*
-Used by Serial1 to clear input string array.
+Used by Serial2 to clear input string array.
 */
 void xinit_process_string(char instruction[])  {
   //init our command
