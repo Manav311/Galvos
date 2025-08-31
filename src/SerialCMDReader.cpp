@@ -43,7 +43,7 @@ void SerialCMDReader::handleSerial()
   if(!SerialCMDReader::bufRef->isFull())
     if (Serial2.available()) {
 
-      Serial2.println("handleSerial");
+      //Serial2.println("handleSerial");
 
       static char worda[COMMAND_SIZE], *pSdata=worda;
       byte ch;
@@ -74,7 +74,7 @@ void SerialCMDReader::handleSerial()
           GCode* tmp = SerialCMDReader::process_string(worda);
           SerialCMDReader::bufRef->unshift(*tmp);
           delete tmp;
-          Serial2.println("not ok");
+          //Serial2.println("not ok");
         }
         init_process_string(worda);
       }

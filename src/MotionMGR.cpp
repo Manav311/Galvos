@@ -148,21 +148,21 @@ bool MotionMGR::processGcodes()
 void MotionMGR::processGcode(GCode* code)
 {
 
-  Serial2.print("\n CURRENT_ABSOLUTE: ");Serial2.print(CURRENT_ABSOLUTE);
-  Serial2.print("\n CURRENT_S: ");Serial2.print(CURRENT_S);
-  Serial2.print("\n CURRENT_F: ");Serial2.print(CURRENT_F);
-  Serial2.print("\n CURRENT_J: ");Serial2.print(CURRENT_J);
-  Serial2.print("\n CURRENT_I: ");Serial2.print(CURRENT_I);
-  Serial2.print("\n CURRENT_TO_X: ");Serial2.print(CURRENT_TO_X);
-  Serial2.print("\n CURRENT_TO_Y: ");Serial2.print(CURRENT_TO_Y);
-  Serial2.print("\n CURRENT_TO_Z: ");Serial2.print(CURRENT_TO_Z);
-  Serial2.print("\n CURRENT_CMD_X: ");Serial2.print(CURRENT_CMD_X);
-  Serial2.print("\n CURRENT_CMD_Y: ");Serial2.print(CURRENT_CMD_Y);
-  Serial2.print("\n CURRENT_CMD_Z: ");Serial2.print(CURRENT_CMD_Z);
-  Serial2.print("\n CURRENT_FROM_X: ");Serial2.print(CURRENT_FROM_X);
-  Serial2.print("\n CURRENT_FROM_Y: ");Serial2.print(CURRENT_FROM_Y);
-  Serial2.print("\n CURRENT_FROM_Z: ");Serial2.print(CURRENT_FROM_Z);
-  Serial2.print("\n CURRENT_CODE: ");Serial2.print(CURRENT_CODE);
+  // Serial2.print("\n CURRENT_ABSOLUTE: ");Serial2.print(CURRENT_ABSOLUTE);
+  // Serial2.print("\n CURRENT_S: ");Serial2.print(CURRENT_S);
+  // Serial2.print("\n CURRENT_F: ");Serial2.print(CURRENT_F);
+  // Serial2.print("\n CURRENT_J: ");Serial2.print(CURRENT_J);
+  // Serial2.print("\n CURRENT_I: ");Serial2.print(CURRENT_I);
+  // Serial2.print("\n CURRENT_TO_X: ");Serial2.print(CURRENT_TO_X);
+  // Serial2.print("\n CURRENT_TO_Y: ");Serial2.print(CURRENT_TO_Y);
+  // Serial2.print("\n CURRENT_TO_Z: ");Serial2.print(CURRENT_TO_Z);
+  // Serial2.print("\n CURRENT_CMD_X: ");Serial2.print(CURRENT_CMD_X);
+  // Serial2.print("\n CURRENT_CMD_Y: ");Serial2.print(CURRENT_CMD_Y);
+  // Serial2.print("\n CURRENT_CMD_Z: ");Serial2.print(CURRENT_CMD_Z);
+  // Serial2.print("\n CURRENT_FROM_X: ");Serial2.print(CURRENT_FROM_X);
+  // Serial2.print("\n CURRENT_FROM_Y: ");Serial2.print(CURRENT_FROM_Y);
+  // Serial2.print("\n CURRENT_FROM_Z: ");Serial2.print(CURRENT_FROM_Z);
+  // Serial2.print("\n CURRENT_CODE: ");Serial2.print(CURRENT_CODE);
 
   double new_S = 0;
   setVal(&new_S, code->s);
