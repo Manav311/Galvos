@@ -40,29 +40,17 @@ SerialCMDReader *serialReciever;
 #endif
 LaserController *laser;
 
-void setupUART() {
-  // Initialize hardware serial on pins 0 (RX) and 1 (TX)
-  Serial2.begin(UART_BAUD_RATE);
-  Serial2.setTimeout(UART_TIMEOUT);
-  
-  // Also keep USB serial for debugging (optional)
-  Serial.begin(115200);
-  Serial.println("OPAL UART firmware starting...");
-}
+
 
 
 void setup() {
 
-    Serial.begin(115200);   // USB Serial for debugging
+    
   Serial2.begin(115200);  // Hardware serial (pins 0,1) for FTDI
   
   // Wait for serial ports to initialize
   delay(1000);
   
-  Serial.println("=== Teensy Serial2 Test Started ===");
-  Serial.println("Teensy will send data every 2 seconds on Serial2");
-  Serial.println("Connect FTDI and open terminal to see output");
-  Serial2.println("=== Teensy Serial2 Output - Test Started ===");
 
   serialReciever = new SerialCMDReader(&commandBuffer);
   serialReciever->begin();
